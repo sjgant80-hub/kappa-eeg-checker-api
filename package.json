@@ -1,0 +1,31 @@
+{
+  "name": "@ai-native-solutions/kappa-eeg-checker-api",
+  "version": "1.0.0",
+  "description": "HTTP proxy over the κ-EEG Checker SDK · language-agnostic access to EDF/BDF/CSV/JSON parse + entropy + MSE + κ-band analysis",
+  "type": "module",
+  "main": "src/server.js",
+  "bin": {
+    "kappa-eeg-checker-api": "src/server.js"
+  },
+  "files": ["src", "LICENSE", "README.md", "Dockerfile", "docker-compose.yml"],
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "keywords": ["http", "api", "eeg", "entropy", "kappa", "phi", "sovereign"],
+  "author": "AI-Native Solutions",
+  "license": "MIT",
+  "homepage": "https://sjgant80-hub.github.io/kappa-eeg-checker-api",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sjgant80-hub/kappa-eeg-checker-api"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@ai-native-solutions/kappa-eeg-checker-sdk": "^1.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

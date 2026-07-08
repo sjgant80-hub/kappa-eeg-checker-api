@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>κ-EEG Checker API</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231a1a1e'/%3E%3Ctext x='16' y='22' font-family='serif' font-size='18' fill='%237a9c7e' text-anchor='middle'%3E%CE%BA%3C/text%3E%3C/svg%3E">
+<style>
+:root{--void:#1a1a1e;--deep:#212127;--line:rgba(232,228,219,0.08);--text:#e8e4db;--muted:#928d80;--dim:#6b6660;--sage:#7a9c7e;--sage-dim:rgba(122,156,126,0.14);--serif:'Cormorant Garamond',Georgia,serif;--sans:'Inter',-apple-system,system-ui,sans-serif;--mono:'JetBrains Mono','IBM Plex Mono',monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--void);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.6;min-height:100vh}
+h1,h2,h3{font-family:var(--serif);font-weight:400}
+h1{font-size:34px;margin-bottom:6px}
+h1 em{color:var(--sage);font-style:italic}
+h2{font-size:20px;margin:20px 0 10px}
+.topbar{border-bottom:1px solid var(--line);padding:14px 24px}
+.brand{font-family:var(--serif);font-size:22px}
+.brand em{color:var(--sage);font-style:italic}
+.co{color:var(--dim);font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;margin-left:6px;text-transform:uppercase}
+main{max-width:900px;margin:0 auto;padding:24px}
+.card{background:var(--deep);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:20px}
+.card p{color:var(--muted);margin-bottom:12px}
+pre{background:var(--void);border:1px solid var(--line);border-radius:8px;padding:14px;font-family:var(--mono);font-size:11.5px;color:var(--muted);overflow:auto;white-space:pre-wrap}
+code{font-family:var(--mono);color:var(--sage)}
+.pill{display:inline-block;padding:2px 8px;border-radius:12px;font-family:var(--mono);font-size:10px;background:var(--sage-dim);color:var(--sage);margin-right:6px}
+table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:11.5px;margin-top:10px}
+th,td{padding:6px 10px;text-align:left;border-bottom:1px solid var(--line)}
+th{color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-size:10px}
+a{color:var(--sage)}
+.footer{padding:24px;text-align:center;color:var(--dim);font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase}
+</style>
+
+<div class="topbar">
+  <div class="brand"><em>κ</em>-EEG Checker API<span class="co">◊·κ=1 · AI-Native Solutions</span></div>
+</div>
+
+<main>
+
+<div class="card">
+  <h1><em>HTTP</em> API · κ-EEG Checker</h1>
+  <p>Dockerised HTTP proxy over the SDK. Language-agnostic access to EDF/BDF/CSV/JSON parse + sample entropy + multiscale entropy + κ-band session analysis.</p>
+  <span class="pill">port 8080</span>
+  <span class="pill">6 endpoints</span>
+  <span class="pill">docker-compose</span>
+</div>
+
+<div class="card">
+  <h2>Run</h2>
+  <pre>docker compose up -d
+curl http://localhost:8080/health</pre>
+</div>
+
+<div class="card">
+  <h2>Endpoints</h2>
+  <table>
+    <thead><tr><th>Method</th><th>Path</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td>GET</td><td><code>/health</code></td><td>Liveness</td></tr>
+      <tr><td>GET</td><td><code>/bands</code></td><td>Seven κ-bands + PHI + KAPPA + spine</td></tr>
+      <tr><td>POST</td><td><code>/parse</code></td><td>EDF/BDF/CSV/JSON → channels</td></tr>
+      <tr><td>POST</td><td><code>/entropy</code></td><td>SampEn(m, r)</td></tr>
+      <tr><td>POST</td><td><code>/multiscale</code></td><td>MSE curve</td></tr>
+      <tr><td>POST</td><td><code>/analyze</code></td><td>Session or full multi-session report</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2>Companion</h2>
+  <p><a href="https://github.com/sjgant80-hub/kappa-eeg-checker-sdk">SDK</a> · <a href="https://github.com/sjgant80-hub/kappa-eeg-checker-mcp">MCP</a> · <a href="https://github.com/sjgant80-hub/kappa-eeg-checker">app</a></p>
+</div>
+
+</main>
+
+<div class="footer">◊·κ=1 · MIT · <a href="https://github.com/sjgant80-hub/kappa-eeg-checker-api">repo</a></div>
+</html>
